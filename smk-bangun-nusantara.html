@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi CBT Exam Browser - SMK Bangun Nusantara</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+    }
+    h1 {
+      color: #1e3a8a;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .warning {
+      color: #dc2626;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SMK Bangun Nusantara</h1>
+    <p>Memeriksa keamanan ujian...</p>
+    <p class="warning" id="status">Mohon tunggu...</p>
+  </div>
+
+  <script>
+    // Deteksi browser
+    const userAgent = navigator.userAgent.toLowerCase();
+    const isCBT = userAgent.includes("exam") || userAgent.includes("cbt");
+
+    if (isCBT) {
+      document.getElementById("status").textContent = "✅ Terverifikasi, membuka ujian...";
+      setTimeout(() => {
+        window.location.href = "https://cbt.demo-sekolah.id/";
+      }, 1500);
+    } else {
+      document.getElementById("status").innerHTML = 
+        "❌ Akses ditolak.<br>Silakan buka link ini menggunakan <b>CBT Exam Browser</b>.";
+    }
+  </script>
+</body>
+</html>
